@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Josiah Ng | DevPortfolio</title>
+  <!-- Google Fonts: Lato & Inter for classic DevPortfolio typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 CDN for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Lato', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['Lato', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#0d9488',
+              dark: '#0f766e',
+              deep: '#115e59',
+              light: '#f0fdfa',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Classic DevPortfolio Styling & Vertical Timeline */
+    body {
+      font-family: 'Lato', 'Inter', sans-serif;
+      color: #374054;
+      background-color: #ffffff;
+    }
+
+    /* Section Heading Underline Accent (Signature DevPortfolio Look) */
+    .heading {
+      position: relative;
+      display: inline-block;
+      font-size: 2rem;
+      font-weight: 300;
+      color: #374054;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.01em;
+    }
+    .heading::after {
+      position: absolute;
+      content: '';
+      top: 100%;
+      height: 2px;
+      width: 50px;
+      left: 0;
+      right: 0;
+      margin: 0.65rem auto 0;
+      background: #0d9488;
+    }
+
+    /* Hero Gradient Overlay inspired by DevPortfolio (Ocean Teal) */
+    .hero-bg {
+      background: linear-gradient(135deg, rgba(17, 94, 89, 0.95) 0%, rgba(13, 148, 136, 0.88) 100%);
+      position: relative;
+    }
+    .hero-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Vertical Timeline Line & Pins */
+    .timeline-container {
+      position: relative;
+    }
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 20px;
+      width: 3px;
+      background: #0d9488;
+    }
+    @media (min-width: 768px) {
+      .timeline-container::before {
+        left: 220px;
+      }
+    }
+
+    .timeline-pin {
+      position: absolute;
+      left: 5px;
+      top: 1.25rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: #0d9488;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 4px #f2f2f5;
+      z-index: 10;
+    }
+    @media (min-width: 768px) {
+      .timeline-pin {
+        left: 205px;
+      }
+    }
+
+    /* Subtle Bounce Animation for Hero Down Arrow */
+    @keyframes pulsateDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+    .animate-down {
+      animation: pulsateDown 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#0d9488] selection:text-white">
+
+  <!-- Toast Notification for Copy Email -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-lg bg-[#115e59] text-white px-4 py-3 text-sm font-medium shadow-xl border border-teal-300/30">
+    <i class="fa-solid fa-circle-check text-teal-200"></i>
+    <span>Email copied to clipboard: J.ngwz01@gmail.com</span>
+  </div>
+
+  <!-- Floating White Sticky Navigation Bar (Signature DevPortfolio Header) -->
+  <header class="fixed top-0 left-0 right-0 z-40 flex justify-center pointer-events-none px-4 pt-3 sm:pt-4">
+    <nav aria-label="Primary Navigation" class="pointer-events-auto bg-white/95 backdrop-blur-md shadow-md border border-slate-200/80 rounded-lg px-3 sm:px-6 py-2.5 flex items-center gap-1 sm:gap-6 text-xs sm:text-sm font-medium text-[#0d9488]">
+      <a href="#about" class="px-2.5 py-1.5 rounded hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors">About</a>
+      <a href="#experience" class="px-2.5 py-1.5 rounded hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors">Experience</a>
+      <a href="#education" class="px-2.5 py-1.5 rounded hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors">Education</a>
+      <a href="#projects" class="px-2.5 py-1.5 rounded hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors">Projects</a>
+      <a href="#skills" class="px-2.5 py-1.5 rounded hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors">Skills</a>
+      <a href="#contact" class="px-2.5 py-1.5 rounded hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors">Contact</a>
+    </nav>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="lead" class="hero-bg min-h-[88vh] flex flex-col justify-center items-center text-center px-4 pt-20 pb-16 relative overflow-hidden">
+    <div class="hero-pattern absolute inset-0 pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <p class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-teal-100 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-4 backdrop-blur-sm">
+        Portfolio &bull; Nanyang Polytechnic
+      </p>
+
+      <h1 class="text-5xl sm:text-6xl md:text-7xl font-black text-white uppercase tracking-wider leading-tight">
+        Josiah Ng
+      </h1>
+
+      <h2 class="mt-3 text-lg sm:text-2xl font-normal text-teal-50 tracking-wide">
+        Diploma in Infocomm &amp; Media Engineering Student | Nanyang Polytechnic
+      </h2>
+
+      <!-- Primary CTA Buttons -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-white bg-white text-[#115e59] hover:bg-transparent hover:text-white font-bold text-sm transition-all duration-200 shadow-sm">
+          <i class="fa-solid fa-folder-open"></i>
+          View Projects
+        </a>
+
+        <a href="https://github.com/J-ngwz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#115e59] font-bold text-sm transition-all duration-200">
+          <i class="fa-brands fa-github text-base"></i>
+          GitHub Profile
+        </a>
+
+        <a href="https://www.linkedin.com/in/josiah-ng-698596390/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-white/80 text-white hover:bg-white hover:text-[#115e59] font-bold text-sm transition-all duration-200">
+          <i class="fa-brands fa-linkedin text-base"></i>
+          LinkedIn
+        </a>
+
+        <a href="mailto:J.ngwz01@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 border-white/80 text-white hover:bg-white hover:text-[#115e59] font-bold text-sm transition-all duration-200">
+          <i class="fa-solid fa-envelope"></i>
+          Email
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <a href="#about" aria-label="Scroll to About Me" class="animate-down absolute bottom-6 z-10 w-10 h-10 rounded-full border-2 border-white/70 text-white flex items-center justify-center hover:bg-white/20 transition-colors">
+      <i class="fa-solid fa-chevron-down text-sm"></i>
+    </a>
+  </section>
+
+  <!-- 2. ABOUT ME SECTION -->
+  <section id="about" class="py-16 sm:py-20 px-4 sm:px-6 border-b border-slate-200/80 bg-white">
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-4 text-center md:text-left">
+        <h2 class="heading">About Me</h2>
+      </div>
+
+      <div class="md:col-span-8 space-y-4 text-slate-600 text-base leading-relaxed">
+        <p>
+          I am a Year 2 <strong class="text-slate-800">Diploma in Infocomm &amp; Media Engineering</strong> student at <strong class="text-slate-800">Nanyang Polytechnic</strong> (Apr 2025 – May 2028) who enjoys building practical web tools, databases, and AI-assisted prototypes—especially when working closely with people to solve everyday problems.
+        </p>
+        <p>
+          Outside of coding, I love being part of active, collaborative teams. Whether I am organizing student outreach events with <strong class="text-slate-800">Team DICE</strong>, analyzing strategy and coaching my roster as Head Coach for <strong class="text-slate-800">Whisphere</strong> in competitive Valorant, volunteering overseas in <strong class="text-slate-800">Cambodia</strong>, or leading sea drills and kayaking expeditions in <strong class="text-slate-800">NCC (Sea)</strong>, I bring calm communication and reliability to every environment.
+        </p>
+        <p>
+          I am currently seeking an <strong class="text-[#0f766e]">AI &amp; Automation, Web Solutions, or IT Operations internship</strong> where I can collaborate across teams, learn from experienced mentors, and build practical digital tools.
+        </p>
+
+        <!-- Beyond Code Highlights -->
+        <div class="pt-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Beyond Code</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex items-start gap-3 p-3.5 rounded-lg bg-[#f0fdfa] border border-teal-200/70">
+              <div class="w-8 h-8 rounded-md bg-[#0d9488] text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-headset text-xs"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-800">Esports Strategy &amp; Coaching</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Guiding Whisphere through SEA Valorant qualifiers with match prep and team comms.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-lg bg-[#f0fdfa] border border-teal-200/70">
+              <div class="w-8 h-8 rounded-md bg-[#0d9488] text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-hand-holding-heart text-xs"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-800">Community Volunteering</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Taught English and ran youth programmes during an overseas service trip in Cambodia.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-lg bg-[#f0fdfa] border border-teal-200/70">
+              <div class="w-8 h-8 rounded-md bg-[#0d9488] text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-people-group text-xs"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-800">Event &amp; Team Leadership</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Running NYP course club outreach events and leading a 20-cadet NCC platoon.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-lg bg-[#f0fdfa] border border-teal-200/70">
+              <div class="w-8 h-8 rounded-md bg-[#0d9488] text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-800">Rapid AI-Assisted Building</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Turning ideas into working prototypes fast with modern AI workflows.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. EXPERIENCE & LEADERSHIP SECTION (Vertical Timeline) -->
+  <section id="experience" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#f2f2f5] border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center">
+        <h2 class="heading">Experience &amp; Leadership</h2>
+      </div>
+
+      <div class="timeline-container mt-6 space-y-8">
+
+        <!-- Timeline Item 1 -->
+        <div class="relative pl-14 md:pl-0 md:flex md:items-start">
+          <div class="timeline-pin">
+            <i class="fa-solid fa-headset text-sm"></i>
+          </div>
+          <div class="md:w-[190px] md:text-right md:pr-6 pt-1 md:pt-4 mb-1 md:mb-0 shrink-0">
+            <span class="text-xs sm:text-sm font-bold text-slate-500">Oct 2026 – Present</span>
+          </div>
+          <div class="md:ml-12 flex-1 bg-white rounded-lg border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-800">Whisphere</h3>
+            <h4 class="text-sm font-semibold text-[#0d9488] mb-2.5">Head Coach &bull; Competitive Valorant Esports Team</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Lead team strategy, opponent match analysis, meta adaptation, and player coordination across roles, guiding the roster to <strong>Round 3 of the SEA Kickoff Open Qualifier 1</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="relative pl-14 md:pl-0 md:flex md:items-start">
+          <div class="timeline-pin">
+            <i class="fa-solid fa-users text-sm"></i>
+          </div>
+          <div class="md:w-[190px] md:text-right md:pr-6 pt-1 md:pt-4 mb-1 md:mb-0 shrink-0">
+            <span class="text-xs sm:text-sm font-bold text-slate-500">May 2026 – Present</span>
+          </div>
+          <div class="md:ml-12 flex-1 bg-white rounded-lg border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-800">Team DICE (NYP Course Club)</h3>
+            <h4 class="text-sm font-semibold text-[#0d9488] mb-2.5">Executive Committee Member</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Co-organized and managed on-ground logistics for student outreach events, including <strong>SEG Experience Day (Jul 2026)</strong> and the <strong>Science and Technology Challenge (Aug 2026)</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="relative pl-14 md:pl-0 md:flex md:items-start">
+          <div class="timeline-pin">
+            <i class="fa-solid fa-mug-hot text-sm"></i>
+          </div>
+          <div class="md:w-[190px] md:text-right md:pr-6 pt-1 md:pt-4 mb-1 md:mb-0 shrink-0">
+            <span class="text-xs sm:text-sm font-bold text-slate-500">Dec 2024 – Apr 2025</span>
+          </div>
+          <div class="md:ml-12 flex-1 bg-white rounded-lg border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-800">KOI Thé (Great World City)</h3>
+            <h4 class="text-sm font-semibold text-[#0d9488] mb-2.5">Cashier &amp; Barista</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Delivered fast, friendly customer service and handled high-volume point-of-sale transactions accurately during peak hours in a collaborative team environment.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 4 -->
+        <div class="relative pl-14 md:pl-0 md:flex md:items-start">
+          <div class="timeline-pin">
+            <i class="fa-solid fa-anchor text-sm"></i>
+          </div>
+          <div class="md:w-[190px] md:text-right md:pr-6 pt-1 md:pt-4 mb-1 md:mb-0 shrink-0">
+            <span class="text-xs sm:text-sm font-bold text-slate-500">Feb 2021 – Jun 2024</span>
+          </div>
+          <div class="md:ml-12 flex-1 bg-white rounded-lg border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-800">National Cadet Corps (Sea) &bull; ACS (Barker Road)</h3>
+            <h4 class="text-sm font-semibold text-[#0d9488] mb-2.5">3rd Sergeant &amp; Assistant Platoon Commander</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Led a platoon of ~20 cadets in drills, fitness training, and an overnight camp; earned <strong>Gold in Sea Proficiency and Total Defence awards</strong>, plus Kayaking 2-Star certification.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 5: Community & Volunteering -->
+        <div class="relative pl-14 md:pl-0 md:flex md:items-start">
+          <div class="timeline-pin">
+            <i class="fa-solid fa-hand-holding-heart text-sm"></i>
+          </div>
+          <div class="md:w-[190px] md:text-right md:pr-6 pt-1 md:pt-4 mb-1 md:mb-0 shrink-0">
+            <span class="text-xs sm:text-sm font-bold text-slate-500">Dec 2022</span>
+          </div>
+          <div class="md:ml-12 flex-1 bg-white rounded-lg border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-800">Cambodia Service Trip &bull; Cairnhill Methodist Church</h3>
+            <h4 class="text-sm font-semibold text-[#0d9488] mb-2.5">Community Service Volunteer</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Taught English and general knowledge to orphanage children aged 8 to 18 during an overseas community service trip, collaborating with local staff to plan and run youth events and enrichment programmes.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EDUCATION SECTION -->
+  <section id="education" class="py-16 sm:py-20 px-4 sm:px-6 bg-white border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center">
+        <h2 class="heading">Education</h2>
+      </div>
+
+      <div class="space-y-6 mt-4">
+        <!-- Education Card 1 -->
+        <div class="rounded-lg border border-slate-200 hover:border-teal-200 transition-colors p-6 shadow-sm bg-white">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+            <h3 class="text-lg font-bold text-slate-800">Nanyang Polytechnic</h3>
+            <span class="text-xs sm:text-sm font-semibold text-slate-500">Apr 2025 – May 2028</span>
+          </div>
+          <h4 class="text-sm font-semibold text-[#0d9488] mb-3">Diploma in Infocomm &amp; Media Engineering</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <strong class="text-slate-700">Relevant Modules:</strong> Web Application Development Framework, Mobile App Development, Database Fundamentals, Object-Oriented Programming, Software Engineering Practices, Software Security &amp; Testing, UI/UX Design.
+          </p>
+        </div>
+
+        <!-- Education Card 2 -->
+        <div class="rounded-lg border border-slate-200 hover:border-teal-200 transition-colors p-6 shadow-sm bg-white">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+            <h3 class="text-lg font-bold text-slate-800">Anglo-Chinese School (Barker Road)</h3>
+            <span class="text-xs sm:text-sm font-semibold text-slate-500">Jan 2021 – Nov 2024</span>
+          </div>
+          <h4 class="text-sm font-semibold text-[#0d9488] mb-3">GCE O-Levels</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <strong class="text-slate-700">Relevant Subjects:</strong> Computing, Design &amp; Technology, Elementary Mathematics, English, Chinese.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROJECTS SECTION -->
+  <section id="projects" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#f2f2f5] border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center">
+        <h2 class="heading">Projects</h2>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mb-8">
+        <button onclick="filterProjects('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#0d9488] text-white shadow-sm transition-all">
+          All (7)
+        </button>
+        <button onclick="filterProjects('web-ai')" data-filter="web-ai" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 hover:text-[#0d9488] border border-slate-200 transition-all">
+          Web &amp; AI
+        </button>
+        <button onclick="filterProjects('software-uiux')" data-filter="software-uiux" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 hover:text-[#0d9488] border border-slate-200 transition-all">
+          Software &amp; UI/UX
+        </button>
+        <button onclick="filterProjects('strategy')" data-filter="strategy" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 hover:text-[#0d9488] border border-slate-200 transition-all">
+          Strategy
+        </button>
+      </div>
+
+      <!-- Horizontal Showcase Cards -->
+      <div class="space-y-6">
+
+        <!-- Project 1: Dripcycle -->
+        <article data-category="web-ai" class="project-card rounded-lg bg-white border border-slate-200/90 shadow-sm overflow-hidden flex flex-col md:flex-row transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="md:w-64 bg-gradient-to-br from-[#115e59] to-[#0d9488] text-white p-6 flex flex-col justify-between shrink-0">
+            <span class="self-start px-2.5 py-0.5 rounded bg-white/20 text-[11px] font-bold uppercase tracking-wider">Web &amp; AI</span>
+            <div class="my-4 md:my-0">
+              <i class="fa-solid fa-recycle text-3xl text-teal-200 mb-2"></i>
+              <p class="font-bold text-lg leading-snug">Dripcycle</p>
+              <p class="text-xs text-teal-100 mt-0.5">SDG Open Hack 2026</p>
+            </div>
+            <span class="text-xs text-teal-100/90">Sep 2026</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-lg font-bold text-slate-800">Dripcycle — Circular Fashion Marketplace Prototype</h3>
+              </div>
+              <p class="text-xs font-semibold text-[#0d9488] mb-3">SDG Open Hack 2026 (NYP Edition) &bull; Team of 4</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Conceived and pitched a secondhand fashion app addressing SDG 12 with mystery drops. Built a working interactive prototype within 48 hours using AI-assisted workflows (Claude), collaborating on product features, revenue model, and rollout plan.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">AI Prototyping</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">Claude</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">Product Design</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">SDG 12</span>
+              </div>
+              <a href="https://github.com/J-ngwz/dripcycle" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#0d9488] hover:text-[#0f766e]">
+                <i class="fa-brands fa-github"></i>
+                View Project &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Driven -->
+        <article data-category="web-ai" class="project-card rounded-lg bg-white border border-slate-200/90 shadow-sm overflow-hidden flex flex-col md:flex-row transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="md:w-64 bg-gradient-to-br from-slate-800 to-[#115e59] text-white p-6 flex flex-col justify-between shrink-0">
+            <span class="self-start px-2.5 py-0.5 rounded bg-white/20 text-[11px] font-bold uppercase tracking-wider">Web &amp; AI</span>
+            <div class="my-4 md:my-0">
+              <i class="fa-solid fa-car-side text-3xl text-teal-300 mb-2"></i>
+              <p class="font-bold text-lg leading-snug">Driven</p>
+              <p class="text-xs text-slate-300 mt-0.5">Full-Stack Web App</p>
+            </div>
+            <span class="text-xs text-slate-300">Jun – Aug 2026</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800 mb-1">Driven — Full-Stack Car Rental Web Application</h3>
+              <p class="text-xs font-semibold text-[#0d9488] mb-3">Web Design &amp; Development Module</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Built a complete car rental platform with user authentication, vehicle browsing, automated overlapping-reservation conflict detection, and an admin dashboard. Secured with password hashing, prepared SQL statements, and CSRF protection.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">PHP</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">MySQL</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">JavaScript</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">HTML/CSS</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">Security</span>
+              </div>
+              <a href="https://github.com/J-ngwz/driven-car-rental" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#0d9488] hover:text-[#0f766e]">
+                <i class="fa-brands fa-github"></i>
+                View Project &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Teacher Relief & Timetable Matcher -->
+        <article data-category="software-uiux" class="project-card rounded-lg bg-white border border-slate-200/90 shadow-sm overflow-hidden flex flex-col md:flex-row transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="md:w-64 bg-gradient-to-br from-cyan-900 to-[#0d9488] text-white p-6 flex flex-col justify-between shrink-0">
+            <span class="self-start px-2.5 py-0.5 rounded bg-white/20 text-[11px] font-bold uppercase tracking-wider">Automation</span>
+            <div class="my-4 md:my-0">
+              <i class="fa-solid fa-calendar-check text-3xl text-teal-200 mb-2"></i>
+              <p class="font-bold text-lg leading-snug">Relief Matcher</p>
+              <p class="text-xs text-teal-100 mt-0.5">Python Scheduling Tool</p>
+            </div>
+            <span class="text-xs text-teal-100/90">2023</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800 mb-1">Teacher Relief &amp; Timetable Matcher</h3>
+              <p class="text-xs font-semibold text-[#0d9488] mb-3">Secondary 3 Python Project (2023) | Built for Pathlight School Educator</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Built a lightweight Python scheduling tool in Secondary 3 allowing teachers to input their class timetables and submit substitute requests when absent. Automatically cross-references staff schedules to identify and match available relief teachers in real time, streamlining manual coordination.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">Python</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">Scheduling Logic</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">Automation</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-semibold border border-slate-200/80">
+                <i class="fa-solid fa-box-archive text-slate-400"></i>
+                Code Archived (2023)
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Multi-Page Responsive Website -->
+        <article data-category="web-ai" class="project-card rounded-lg bg-white border border-slate-200/90 shadow-sm overflow-hidden flex flex-col md:flex-row transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="md:w-64 bg-gradient-to-br from-[#0f766e] to-cyan-700 text-white p-6 flex flex-col justify-between shrink-0">
+            <span class="self-start px-2.5 py-0.5 rounded bg-white/20 text-[11px] font-bold uppercase tracking-wider">Web &amp; AI</span>
+            <div class="my-4 md:my-0">
+              <i class="fa-solid fa-laptop-code text-3xl text-teal-100 mb-2"></i>
+              <p class="font-bold text-lg leading-snug">Frontend Site</p>
+              <p class="text-xs text-teal-100 mt-0.5">4-Page Responsive Build</p>
+            </div>
+            <span class="text-xs text-teal-100">Sep 2025 – Mar 2026</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800 mb-1">Multi-Page Responsive Portfolio &amp; Showcase Website</h3>
+              <p class="text-xs font-semibold text-[#0d9488] mb-3">Web Development Project</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Designed and coded a 4-page responsive website (Home, About, Projects, Contact) featuring custom CSS styling, interactive JavaScript components, and a 12-item visual gallery.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">HTML5</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">CSS3</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">JavaScript</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">Responsive Design</span>
+              </div>
+              <a href="https://github.com/J-ngwz/web-dev-project" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#0d9488] hover:text-[#0f766e]">
+                <i class="fa-brands fa-github"></i>
+                View Project &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5: Multiplayer Snake Game -->
+        <article data-category="software-uiux" class="project-card rounded-lg bg-white border border-slate-200/90 shadow-sm overflow-hidden flex flex-col md:flex-row transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="md:w-64 bg-gradient-to-br from-slate-800 to-teal-900 text-white p-6 flex flex-col justify-between shrink-0">
+            <span class="self-start px-2.5 py-0.5 rounded bg-white/20 text-[11px] font-bold uppercase tracking-wider">Software &amp; UI/UX</span>
+            <div class="my-4 md:my-0">
+              <i class="fa-solid fa-gamepad text-3xl text-teal-200 mb-2"></i>
+              <p class="font-bold text-lg leading-snug">Snake Arcade</p>
+              <p class="text-xs text-teal-200 mt-0.5">C# .NET WinForms</p>
+            </div>
+            <span class="text-xs text-teal-200">Sep 2025 – Mar 2026</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800 mb-1">Multiplayer Snake Game</h3>
+              <p class="text-xs font-semibold text-[#0d9488] mb-3">Object-Oriented Programming Project</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Built a desktop arcade game in C# and Windows Forms supporting both single-player and 2-player competitive modes, custom board/reward classes, audio feedback, and persistent file-based leaderboards.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">C#</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">.NET WinForms</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">OOP</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">Game Logic</span>
+              </div>
+              <a href="https://github.com/J-ngwz/csharp-snake-game" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#0d9488] hover:text-[#0f766e]">
+                <i class="fa-brands fa-github"></i>
+                View Project &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6: UI/UX Website Wireframes & Sitemap Design -->
+        <article data-category="software-uiux" class="project-card rounded-lg bg-white border border-slate-200/90 shadow-sm overflow-hidden flex flex-col md:flex-row transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="md:w-64 bg-gradient-to-br from-slate-700 to-slate-900 text-white p-6 flex flex-col justify-between shrink-0">
+            <span class="self-start px-2.5 py-0.5 rounded bg-white/20 text-[11px] font-bold uppercase tracking-wider">Software &amp; UI/UX</span>
+            <div class="my-4 md:my-0">
+              <i class="fa-solid fa-pen-nib text-3xl text-teal-300 mb-2"></i>
+              <p class="font-bold text-lg leading-snug">UI/UX Mockups</p>
+              <p class="text-xs text-slate-300 mt-0.5">Adobe Illustrator</p>
+            </div>
+            <span class="text-xs text-slate-300">Sep 2025 – Dec 2025</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800 mb-1">UI/UX Website Wireframes &amp; Sitemap Design</h3>
+              <p class="text-xs font-semibold text-[#0d9488] mb-3">UI/UX Design Module</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Created an end-to-end user experience blueprint and high-fidelity multi-page mockups (Home, Menu, Stores, Contact) alongside an information architecture sitemap in Adobe Illustrator.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">Adobe Illustrator</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">UI/UX</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">Wireframing</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">Sitemap</span>
+              </div>
+              <a href="https://github.com/J-ngwz/uiux-design-project" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#0d9488] hover:text-[#0f766e]">
+                <i class="fa-brands fa-github"></i>
+                View Project &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 7: EcoWall Solutions -->
+        <article data-category="strategy" class="project-card rounded-lg bg-white border border-slate-200/90 shadow-sm overflow-hidden flex flex-col md:flex-row transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="md:w-64 bg-gradient-to-br from-teal-800 to-emerald-700 text-white p-6 flex flex-col justify-between shrink-0">
+            <span class="self-start px-2.5 py-0.5 rounded bg-white/20 text-[11px] font-bold uppercase tracking-wider">Strategy</span>
+            <div class="my-4 md:my-0">
+              <i class="fa-solid fa-leaf text-3xl text-emerald-200 mb-2"></i>
+              <p class="font-bold text-lg leading-snug">EcoWall Solutions</p>
+              <p class="text-xs text-emerald-100 mt-0.5">GTM &amp; Circular Model</p>
+            </div>
+            <span class="text-xs text-emerald-100">Nov 2026</span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800 mb-1">EcoWall Solutions — Bio-Acoustic Moss Barrier Pitch</h3>
+              <p class="text-xs font-semibold text-[#0d9488] mb-3">Strategy Lead &bull; Team of 5</p>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Led National Impact, Circular Rental Model, and Go-To-Market (GTM) strategy for modular, solar-misted tropical moss construction hoarding barriers designed to reduce worksite noise by up to 15 dBA for B2B contractors and Singapore agencies (HDB, LTA, NEA, BCA).
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">GTM Strategy</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">Circular Model</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">B2G/B2B</span>
+                <span class="px-2.5 py-1 rounded bg-[#f0fdfa] text-[#0f766e] border border-teal-200/70 text-xs font-semibold">Pitch Deck</span>
+              </div>
+              <a href="https://docs.google.com/presentation/d/1Uvjd2IKFn7Fwlsyv81yETN1kGSApbJH-LcNadgEQmH0/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#0d9488] hover:text-[#0f766e]">
+                <i class="fa-solid fa-file-powerpoint"></i>
+                View Pitch Deck &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SKILLS SECTION (Classic DevPortfolio Rounded Tag Cloud) -->
+  <section id="skills" class="py-16 sm:py-20 px-4 sm:px-6 bg-white border-b border-slate-200/80">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="heading">Skills</h2>
+
+      <ul class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mt-2">
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">Python</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">PHP</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">JavaScript</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">HTML5</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">CSS3</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">SQL (MySQL)</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">Java</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">C#</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">Flutter</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">Dart</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">AI-Assisted Prototyping (Claude)</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">Git &amp; GitHub</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">Figma</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">Adobe Illustrator</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">Microsoft Excel</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">Visual Studio Code</li>
+        <li class="px-4 py-2 rounded bg-[#e4e4ea] hover:bg-[#f0fdfa] hover:text-[#0f766e] transition-colors text-[#374054] text-sm sm:text-base font-medium">Visual Studio Community</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT SECTION (Signature Ocean Teal Banner) -->
+  <section id="contact" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#0d9488] text-white text-center">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-3xl font-light tracking-tight mb-3">Get in Touch</h2>
+      <p class="text-teal-50 text-sm sm:text-base mb-8 leading-relaxed">
+        Interested in discussing an internship opportunity in AI &amp; Automation, Web Solutions, or IT Operations? Feel free to reach out directly via email, phone, or LinkedIn.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-bold max-w-xl mx-auto">
+        <a href="mailto:J.ngwz01@gmail.com" class="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-lg bg-white text-[#115e59] hover:bg-[#f0fdfa] transition-colors shadow-sm">
+          <i class="fa-solid fa-envelope text-[#0d9488]"></i>
+          <span class="truncate">J.ngwz01@gmail.com</span>
+        </a>
+
+        <a href="tel:+6588074306" class="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-white transition-colors">
+          <i class="fa-solid fa-phone"></i>
+          <span>+65 8807 4306</span>
+        </a>
+
+        <a href="https://github.com/J-ngwz" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-white transition-colors">
+          <i class="fa-brands fa-github text-base"></i>
+          <span>github.com/J-ngwz</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/josiah-ng-698596390/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-white transition-colors">
+          <i class="fa-brands fa-linkedin text-base"></i>
+          <span>linkedin.com/in/josiah-ng</span>
+        </a>
+      </div>
+
+      <div class="mt-5">
+        <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#115e59] hover:bg-[#0f766e] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm">
+          <i class="fa-regular fa-copy"></i>
+          Copy Email Address
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-8 px-4 bg-white text-slate-500 text-xs sm:text-sm">
+    <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 items-center gap-4">
+      <p class="text-center sm:text-left">Copyright &copy; 2026 Josiah Ng</p>
+
+      <div class="flex justify-center">
+        <a href="#lead" aria-label="Back to Top" class="w-9 h-9 rounded-full border border-slate-300 text-slate-500 hover:text-[#0d9488] hover:border-[#0d9488] inline-flex items-center justify-center leading-none transition-colors">
+          <i class="fa-solid fa-chevron-up text-xs leading-none"></i>
+        </a>
+      </div>
+
+      <div class="flex items-center justify-center sm:justify-end gap-4 text-base text-slate-600">
+        <a href="https://github.com/J-ngwz" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-[#0d9488] transition-colors">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/josiah-ng-698596390/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-[#0d9488] transition-colors">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="mailto:J.ngwz01@gmail.com" aria-label="Email" class="hover:text-[#0d9488] transition-colors">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Self-Contained JavaScript -->
+  <script>
+    // Project Category Filter
+    function filterProjects(category) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.add('bg-[#0d9488]', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+        } else {
+          btn.classList.remove('bg-[#0d9488]', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+        }
+      });
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Copy Email with Toast Feedback (iframe-safe fallback)
+    function copyEmail() {
+      const email = 'J.ngwz01@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
